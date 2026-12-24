@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>ORDERPOINT — Кабинет покупателя</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">O</span>ORDERPOINT</a>
+      <nav aria-label="Разделы заявки">
+        <a href="#positions">Позиции</a><a href="#documents">Документы</a><a href="#payer">Реквизиты</a>
+      </nav>
+      <span class="demo">Учебный кабинет</span>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="loading" class="card load" role="status">Загружаем заявку…</section>
+    <section id="load-error" class="card load" hidden>
+      <h1>Не удалось открыть заявку</h1>
+      <p>Проверьте подключение и повторите загрузку.</p>
+      <button id="retry" class="primary" type="button">Повторить загрузку</button>
+    </section>
+    <div id="app" hidden>
+      <header class="hero">
+        <div><p class="eyebrow">КАБИНЕТ ПОКУПАТЕЛЯ</p><h1 id="order-title"></h1><p id="hero-payer"></p></div>
+        <div class="scenario">
+          <label for="scenario">Демонстрационный сценарий</label>
+          <select id="scenario"></select>
+        </div>
+      </header>
+      <div class="dashboard">
+        <section class="card progress-card" aria-labelledby="progress-title">
+          <div class="section-top"><div><p class="eyebrow">ОБРАБОТКА ЗАЯВКИ</p><h2 id="progress-title"></h2></div><span id="processing" class="badge blue"></span></div>
+          <ol id="steps" class="steps" aria-label="Этапы обработки"></ol>
+          <div class="next"><span class="info" aria-hidden="true">i</span><div><h3 id="next-title"></h3><p id="next-copy"></p></div></div>
+        </section>
+        <section class="card summary" aria-labelledby="summary-title">
+          <p class="eyebrow">ПОДОБРАННЫЕ ТОВАРЫ</p><h2 id="summary-title">Текущая стоимость</h2>
+          <strong id="total"></strong><p id="total-copy" class="muted"></p>
+          <div class="progress-label"><label for="items-progress">Подобрано</label><strong id="matched"></strong></div>
+          <progress id="items-progress"></progress>
+          <div class="payment"><span>Оплата счёта</span><span id="payment" class="badge"></span></div>
+        </section>
+      </div>
+      <section id="positions" class="card positions" aria-labelledby="positions-title">
+        <div class="table-header">
+          <div><p class="eyebrow">СОСТАВ ЗАЯВКИ</p><h2 id="positions-title">Товарные позиции</h2><p id="visible-count" role="status"></p></div>
+          <div class="filters">
+            <label for="search">Поиск<input id="search" type="search" placeholder="Название или артикул"></label>
+            <label for="filter">Статус<select id="filter"><option value="all">Все позиции</option><option value="matched">Подобраны</option><option value="pending">Ожидают подбора</option></select></label>
+            <button type="button" id="reset" class="secondary" disabled>Сбросить</button>
+          </div>
+        </div>
+        <table aria-labelledby="positions-title">
+          <thead><tr><th scope="col">№</th><th scope="col">Из заявки</th><th scope="col">Предложение поставщика</th><th scope="col">Кол-во</th><th scope="col" class="numeric">Цена</th><th scope="col" class="numeric">Сумма</th><th scope="col">Отгрузка</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden>По вашему запросу ничего не найдено. Измените поиск или сбросьте фильтр.</p>
+        <div class="table-footer"><span>Стоимость подобранных товаров</span><strong id="table-total"></strong></div>
+      </section>
+      <div class="details">
+        <section id="documents" class="card detail" aria-labelledby="documents-title">
+          <p class="eyebrow">ДОКУМЕНТЫ</p><h2 id="documents-title">Счёт на товары</h2>
+          <div id="invoice"></div>
+        </section>
+        <section id="payer" class="card detail" aria-labelledby="payer-title">
+          <p class="eyebrow">ПОКУПАТЕЛЬ</p><h2 id="payer-title">Реквизиты плательщика</h2>
+          <dl id="payer-details"></dl><p id="payer-note" class="muted"></p>
+          <button type="button" class="secondary" id="copy">Копировать реквизиты</button>
+          <p id="copy-status" role="status" class="muted"></p>
+        </section>
+      </div>
+      <p id="scenario-status" role="status" class="sr-only"></p>
+    </div>
+  </main>
+  <footer class="wrap footer"><strong>ORDERPOINT</strong><span>Учебный прототип кабинета покупателя</span></footer>
+</body>
+</html>
